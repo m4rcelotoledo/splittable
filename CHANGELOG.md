@@ -1,4 +1,16 @@
-# splittable 0.0.10 (Sep 25, 2026)
+# splittable 0.0.11 (Dec 06, 2026)
+
+* **Ruby & Dependencies Update**
+  * Updated Ruby version to `4.0.10` across `.ruby-version`, CI workflow, RuboCop config, gemspec, and README
+  * Relaxed `bigdecimal` dependency in `splittable.gemspec` (`>= 3.0, < 5.0`) to support BigDecimal 4.x
+  * Updated project gems in `Gemfile.lock` (including `bigdecimal` 4.1.3, `rubocop` 1.93.0, `rspec` 3.13.2, `rake` 13.4.2, and `simplecov` 1.3.2)
+
+* **Test & Tooling Improvements**
+  * Started `SimpleCov` before requiring `splittable` in `spec/spec_helper.rb` so line coverage is tracked accurately (100% line coverage across 38 examples)
+
+  *Marcelo Toledo*
+
+## splittable 0.0.10 (Sep 25, 2026)
 
 * **Bump Versions**
   * Fixed a vulnerability in libs
