@@ -1,13 +1,20 @@
 # splittable 0.0.11 (Dec 06, 2026)
 
 * **Ruby & Dependencies Update**
-  * Updated Ruby version to `4.0.10` across `.ruby-version`, CI workflow, RuboCop config, gemspec, and README
+  * Updated Ruby version to `4.0.10` across `.ruby-version`, CI workflow, and RuboCop config, with `required_ruby_version >= 4.0` in `splittable.gemspec` and `README.md`
   * Relaxed `bigdecimal` dependency in `splittable.gemspec` (`>= 3.0, < 5.0`) to support BigDecimal 4.x
-  * Updated project gems in `Gemfile.lock` (including `bigdecimal` 4.1.3, `rubocop` 1.93.0, `rspec` 3.13.2, `rake` 13.4.2, and `simplecov` 1.3.2)
+  * Updated project gems in `Gemfile.lock` (including `bigdecimal` 4.1.3, `rubocop` 1.93.0, `rspec` 3.13.2, `rake` 13.4.2, and `simplecov` 1.3.2) and organized dev/test gems in `Gemfile`
+
+* **Input Validation & Bug Fixes**
+  * Extracted shared `Splittable::InputValidator` to coerce numeric inputs (`String`, `Integer`, `Float`, `BigDecimal`) and reject `nil`, non-numeric, or non-finite values with `ArgumentError`
+  * Fixed `Splittable::Normalize` to coerce installments via `BigDecimal` before rounding (supporting `String` installments and avoiding binary float rounding issues)
+  * Added validation for `quantity` (must be a positive `Integer`) and `precision` (must be a non-negative `Integer`)
 
 * **CI/CD & Tooling Improvements**
   * Updated GitHub Actions (`actions/checkout@v7`), enabled `bundler-cache: true`, and simplified `ruby.yml` to run on Ruby `4.0.10` (`.ruby-version`)
-  * Started `SimpleCov` before requiring `splittable` in `spec/spec_helper.rb` so line coverage is tracked accurately (100% line coverage across 38 examples)
+  * Migrated `publish_release.yml` to RubyGems Trusted Publishing (`rubygems/release-gem@v1` with OIDC) and automated release tagging
+  * Added `.github/dependabot.yml` for weekly `bundler` and `github-actions` updates
+  * Started `SimpleCov` before requiring `splittable` in `spec/spec_helper.rb` with `minimum_coverage 100` (54 examples, 0 failures, 100% line coverage)
 
   *Marcelo Toledo*
 

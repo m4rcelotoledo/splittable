@@ -87,7 +87,6 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  bigdecimal
   pry-byebug
   rake
   rspec
