@@ -10,27 +10,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        ruby: [ '3.4.6', '4.0.10' ]
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
 
-    - name: Set up Ruby version specified in `.ruby-version`
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
       with:
         ruby-version: .ruby-version
-      uses: ruby/setup-ruby@v1
-
-    - name: Install dependencies
-      run:  bundle install --jobs 4 --retry 3
+        bundler-cache: true
 
     - name: Run tests with RSpec
-      env:
-        RAILS_ENV: test
       run: bundle exec rspec
 
     - name: Run Rubocop
-      env:
-        RAILS_ENV: test
       run: bundle exec rubocop --config .rubocop.yml
