@@ -1,10 +1,14 @@
 # frozen_string_literal: true
 
 class Splittable::Normalize
+  include Splittable::InputValidator
+
   def initialize(value:, installments:, precision: 2)
-    check_installments_validity!(installments)
-    @value = BigDecimal(value, 15).truncate(precision)
-    @installments = installments.map { |installment| BigDecimal(installment.round(precision), 15) }
+    validate_precision!(precision)
+    validate_installments!(installments)
+
+    @value = coerce_decimal(value, 'value').truncate(precision)
+    @installments = installments.map { |installment| coerce_decimal(installment, 'installment').round(precision) }
   end
 
   def call
@@ -19,7 +23,7 @@ class Splittable::Normalize
   attr_reader :value
   attr_accessor :installments
 
-  def check_installments_validity!(installments)
+  def validate_installments!(installments)
     return if installments.is_a?(Array) && !installments.empty?
 
     raise ArgumentError, 'installments should be a non-empty array'

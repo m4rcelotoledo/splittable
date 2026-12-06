@@ -1,12 +1,15 @@
 # frozen_string_literal: true
 
 class Splittable::Division
-  def initialize(value:, quantity:, precision: 2)
-    @precision = precision
-    @value = BigDecimal(value, 15).truncate(precision)
-    @quantity = BigDecimal(quantity.to_i, 15)
+  include Splittable::InputValidator
 
-    check_quantity_as_positive_value!
+  def initialize(value:, quantity:, precision: 2)
+    validate_precision!(precision)
+    validate_quantity!(quantity)
+
+    @precision = precision
+    @value = coerce_decimal(value, 'value').truncate(precision)
+    @quantity = quantity
   end
 
   def call
@@ -21,7 +24,9 @@ class Splittable::Division
 
   attr_reader :value, :quantity, :precision
 
-  def check_quantity_as_positive_value!
+  def validate_quantity!(quantity)
+    raise ArgumentError, 'quantity should be positive' if quantity.nil?
+    raise ArgumentError, 'quantity should be an integer' unless quantity.is_a?(Integer)
     return if quantity.positive?
 
     raise ArgumentError, 'quantity should be positive'

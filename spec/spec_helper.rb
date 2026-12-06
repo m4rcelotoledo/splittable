@@ -4,7 +4,9 @@ require 'bundler/setup'
 require 'pry'
 require 'simplecov'
 
-SimpleCov.start
+SimpleCov.start do
+  minimum_coverage 100
+end
 
 require 'splittable'
 

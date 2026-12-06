@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'splittable/version'
+require 'splittable/input_validator'
 require 'splittable/division'
 require 'splittable/normalize'
 require 'bigdecimal/util'
