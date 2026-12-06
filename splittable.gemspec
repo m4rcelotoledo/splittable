@@ -17,7 +17,7 @@ Gem::Specification.new do |spec|
                        'specified precision and attributing any difference to the first installment. ' \
                        'Perfect for e-commerce payments, invoice distribution, and subscription billing.'
   spec.homepage      = 'https://github.com/m4rcelotoledo/splittable'
-  spec.required_ruby_version = Gem::Requirement.new('>= 3.4.6')
+  spec.required_ruby_version = Gem::Requirement.new('>= 4.0')
 
   spec.metadata['homepage_uri'] = spec.homepage
   spec.metadata['source_code_uri'] = 'https://github.com/m4rcelotoledo/splittable/tree/master'
@@ -34,5 +34,5 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   # Runtime dependencies
-  spec.add_dependency 'bigdecimal', '~> 3.0'
+  spec.add_dependency 'bigdecimal', '>= 3.0', '< 5.0'
 end

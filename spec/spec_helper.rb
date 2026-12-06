@@ -4,9 +4,11 @@ require 'bundler/setup'
 require 'pry'
 require 'simplecov'
 
-require 'splittable'
+SimpleCov.start do
+  minimum_coverage 100
+end
 
-SimpleCov.start
+require 'splittable'
 
 RSpec.configure do |config|
   config.example_status_persistence_file_path = '.rspec_status'
