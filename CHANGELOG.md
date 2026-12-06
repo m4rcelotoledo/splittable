@@ -5,7 +5,8 @@
   * Relaxed `bigdecimal` dependency in `splittable.gemspec` (`>= 3.0, < 5.0`) to support BigDecimal 4.x
   * Updated project gems in `Gemfile.lock` (including `bigdecimal` 4.1.3, `rubocop` 1.93.0, `rspec` 3.13.2, `rake` 13.4.2, and `simplecov` 1.3.2)
 
-* **Test & Tooling Improvements**
+* **CI/CD & Tooling Improvements**
+  * Updated GitHub Actions (`actions/checkout@v7`), enabled `bundler-cache: true`, and simplified `ruby.yml` to run on Ruby `4.0.10` (`.ruby-version`)
   * Started `SimpleCov` before requiring `splittable` in `spec/spec_helper.rb` so line coverage is tracked accurately (100% line coverage across 38 examples)
 
   *Marcelo Toledo*
