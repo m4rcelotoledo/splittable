@@ -105,15 +105,28 @@ monthly_payment = Splittable.division(value: 120.01, quantity: 12)
 ## ⚠️ Error Handling
 
 ```ruby
-# Invalid quantity (must be positive)
+# Invalid quantity (must be a positive integer)
 Splittable.division(value: 100, quantity: 0)
 # => ArgumentError: quantity should be positive
 
-# Empty installments array
+Splittable.division(value: 100, quantity: 2.5)
+# => ArgumentError: quantity should be an integer
+
+# Invalid precision (must be a non-negative integer)
+Splittable.division(value: 100, quantity: 2, precision: -1)
+# => ArgumentError: precision should be a non-negative integer
+
+# Invalid numeric value or installment
+Splittable.division(value: 'abc', quantity: 2)
+# => ArgumentError: value must be numeric
+
+Splittable.normalize(value: 100, installments: [50, nil])
+# => ArgumentError: installment must be numeric
+
+# Empty or nil installments
 Splittable.normalize(value: 100, installments: [])
 # => ArgumentError: installments should be a non-empty array
 
-# Nil installments
 Splittable.normalize(value: 100, installments: nil)
 # => ArgumentError: installments should be a non-empty array
 ```
@@ -159,6 +172,7 @@ lib/
 ├── splittable.rb           # Main module with public methods
 ├── splittable/
 │   ├── version.rb         # Gem version
+│   ├── input_validator.rb # Shared numeric coercion and input validations
 │   ├── division.rb        # Division logic
 │   └── normalize.rb       # Normalization logic
 spec/
