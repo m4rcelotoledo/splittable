@@ -10,6 +10,10 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
 
+    permissions:
+      id-token: write
+      contents: write
+
     steps:
       - uses: actions/checkout@v7
 
@@ -17,6 +21,7 @@ jobs:
         id: release
         run: |
           version=$(ruby -r ./lib/splittable/version.rb -e 'puts Splittable::VERSION')
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
           if git ls-remote --exit-code --tags origin "refs/tags/v${version}"; then
             echo "Version v${version} is already tagged. Skipping publish."
             echo "publish=false" >> "$GITHUB_OUTPUT"
@@ -25,11 +30,23 @@ jobs:
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Set up Ruby
+        if: steps.release.outputs.publish == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
       - name: Release Gem
         if: steps.release.outputs.publish == 'true'
-        uses: m4rcelotoledo/publish-rubygems-action@master
+        uses: rubygems/release-gem@v1
+
+      - name: Tag release version
+        if: steps.release.outputs.publish == 'true'
         env:
-          RUBYGEMS_API_KEY: ${{secrets.RUBYGEMS_RELEASE}}
-          GIT_EMAIL: automated_release@gmail.com
-          GIT_NAME: 'Automated Release'
-          RELEASE_COMMAND: bundle exec rake release
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          git config user.name 'Automated Release'
+          git config user.email 'automated_release@gmail.com'
+          git tag -a "v${VERSION}" -m "Release v${VERSION}"
+          git push origin "refs/tags/v${VERSION}"
